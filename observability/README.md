@@ -115,6 +115,21 @@ chmod +x scripts/*.sh
 ./scripts/install.sh
 ```
 
+如果你的宿主机代理是本地回环地址，比如：
+
+- `HTTP_PROXY=http://127.0.0.1:7890`
+- `HTTPS_PROXY=http://127.0.0.1:7890`
+
+也可以直接执行上面的脚本。`install.sh` 会自动把 kind 节点里的 `containerd` 代理改写成 Docker `kind` 网络里的宿主机网关地址，避免节点内部继续访问它自己的 `127.0.0.1:7890`。
+
+如果你想手工指定 kind 节点该使用哪个代理，也可以这样执行：
+
+```bash
+KIND_NODE_PROXY=http://172.18.0.1:7890 ./scripts/install.sh
+```
+
+这里的 `172.18.0.1` 只是当前默认 Docker bridge/kind 网络里常见的宿主机网关地址，实际环境如果不同，请改成你机器上的真实网关地址。
+
 ### 2. 配置本地域名
 
 ```bash
